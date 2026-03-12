@@ -1,0 +1,61 @@
+{
+  "_": "==========================================================================",
+  "__": "  SQL Server Backup & Restore Tool  -  config.json",
+  "___": "  Keys starting with _ are comments and are ignored by the loader.",
+  "____": "==========================================================================",
+
+
+  
+  "_connection": "---------- SQL SERVER CONNECTION ----------",
+  "_connection1": "ServerInstance: . (local), .\\INSTANCENAME, hostname, hostname\\instance, or IP address",
+  "ServerInstance": ".",
+
+  "_connection2": "Leave Username/Password empty for Windows Authentication (recommended)",
+  "Username": "",
+  "Password": "",
+
+  "_connection3": "QueryTimeout: maximum seconds for any query to run, 0 = unlimited",
+  "QueryTimeout": 300,
+
+
+
+  "_paths": "---------- PATHS ----------",
+  "_paths1": "BackupPath: folder scanned for .bak files to restore",
+  "BackupPath": "DatabasesToRestore",
+
+  "_paths2": "BackupDestinationPath: where new backup files are written",
+  "BackupDestinationPath": "BackupsDestination",
+
+  "_paths3": "TempRestorePath: leave empty to auto-detect SQL Server's accessible path",
+  "TempRestorePath": "",
+  "DeleteTempFilesAfterRestore": true,
+
+
+
+  "_backup": "---------- BACKUP SETTINGS ----------",
+  "_backup1": "BackupFileExtension: filter for restore scanning (*.bak for all, specific name for single file)",
+  "BackupFileExtension": "*.bak",
+
+  "_backup2": "IncludeTimestampInBackup: true => MyDB-20260216-143052.bak",
+  "_backup3": "                          false => MyDB.bak (overwrites previous!)",
+  "IncludeTimestampInBackup": true,
+
+  "_backup4": "CompressBackups: use SQL Server native backup compression (SQL Server 2008+)",
+  "CompressBackups": true,
+
+
+
+  "_restore": "---------- RESTORE SETTINGS ----------",
+  "_restore1": "FastRestore: true = WITH RECOVERY (database is usable immediately)",
+  "_restore2": "             false = WITH NORECOVERY (for log shipping or multi-file restores)",
+  "FastRestore": true,
+
+
+
+  "_system": "---------- SYSTEM ----------",
+  "_system1": "MinimumFreeSpaceGB: refuse to run if disk space below this threshold",
+  "MinimumFreeSpaceGB": 10,
+
+  "_system2": "LogsPath: where .csv log files are written (relative to script or absolute)",
+  "LogsPath": "Logs"
+}
